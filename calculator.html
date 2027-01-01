@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Detailing Pricing Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      color: #20242b;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h1 { margin-top: 0; }
+    p { color: #626a75; line-height: 1.5; }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 17px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #ccd1d8;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 24px;
+      border: 0;
+      border-radius: 8px;
+      background: #20242b;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      background: #eef5ff;
+      border-radius: 9px;
+    }
+    .price {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .note { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Mobile Detailing Pricing Calculator</h1>
+    <p>Estimate your job costs and calculate a suggested service price in Canadian dollars (CAD).</p>
+
+    <label for="products">Cleaning products ($)</label>
+    <input id="products" type="number" min="0" step="0.01" value="15">
+
+    <label for="travel">Fuel and travel ($)</label>
+    <input id="travel" type="number" min="0" step="0.01" value="10">
+
+    <label for="other">Other direct costs ($)</label>
+    <input id="other" type="number" min="0" step="0.01" value="5">
+
+    <label for="hours">Total job hours</label>
+    <input id="hours" type="number" min="0" step="0.25" value="3">
+
+    <label for="hourly">Target hourly labour allowance ($)</label>
+    <input id="hourly" type="number" min="0" step="0.01" value="25">
+
+    <label for="overhead">Allocated business overhead ($)</label>
+    <input id="overhead" type="number" min="0" step="0.01" value="10">
+
+    <label for="margin">Target profit margin (%)</label>
+    <input id="margin" type="number" min="0" max="99" step="1" value="20">
+
+    <button onclick="calculate()">Calculate Suggested Price</button>
+
+    <section id="result" aria-live="polite">
+      <h2>Your Estimate</h2>
+      <p>Total direct costs</p>
+      <strong id="direct">$0.00</strong>
+      <p>Labour allowance</p>
+      <strong id="labour">$0.00</strong>
+      <p>Total estimated costs</p>
+      <strong id="costs">$0.00</strong>
+      <p>Suggested service price</p>
+      <div class="price" id="price">$0.00</div>
+      <p>Estimated amount above costs</p>
+      <strong id="profit">$0.00</strong>
+    </section>
+
+    <p class="note">
+      Educational estimate only. This calculator does not account for every
+      possible business expense, tax, or market condition. Review your actual
+      costs and local pricing before setting customer prices.
+    </p>
+  </main>
+
+  <script>
+    function calculate() {
+      const ids = [
+        "products", "travel", "other",
+        "hours", "hourly", "overhead", "margin"
+      ];
+
+      const values = {};
+      for (const id of ids) {
+        const field = document.getElementById(id);
+        const value = Number(field.value);
+
+        if (field.value.trim() === "" || !Number.isFinite(value) || value < 0) {
+          alert("Please enter valid non-negative numbers in every field.");
+          return;
+        }
+        values[id] = value;
+      }
+
+      if (values.margin >= 100) {
+        alert("Profit margin must be less than 100%.");
+        return;
+      }
+
+      const direct = values.products + values.travel + values.other;
+      const labour = values.hours * values.hourly;
+      const costs = direct + labour + values.overhead;
+      const price = costs / (1 - values.margin / 100);
+      const profit = price - costs;
+
+      const cad = amount =>
+        amount.toLocaleString("en-CA", {
+          style: "currency",
+          currency: "CAD"
+        });
+
+      document.getElementById("direct").textContent = cad(direct);
+      document.getElementById("labour").textContent = cad(labour);
+      document.getElementById("costs").textContent = cad(costs);
+      document.getElementById("price").textContent = cad(price);
+      document.getElementById("profit").textContent = cad(profit);
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>
