@@ -9,22 +9,19 @@ Starting a mobile detailing business can feel overwhelming. This toolkit organiz
 ## 📚 Resource Library
 
 ### Business Planning
-- [Business Launch Roadmap](resources/business-launch-roadmap.md)
+- [Business Launch Roadmap](business-launch-roadmap.md)
 - [Startup Checklist](resources/startup-checklist.md)
 
 ### Equipment & Financial Planning
-- [Equipment Planning Guide](resources/equipment-planning.md)
-- [Startup Costs & Expense Tracker](resources/startup-costs-and-expenses.md)
-- [Service Pricing Guide](resources/service-pricing-guide.md)
+- [Equipment Planning Guide](equipment-planning.md)
+- [Startup Costs & Expense Tracker](startup-costs-and-expenses.md)
+- [Service Pricing Guide](service-pricing-guide.md)
 
 ### Customer Experience
-- [Customer Booking & Preparation Guide](resources/customer-booking-guide.md)
+- [Customer Booking & Preparation Guide](customer-booking-guide.md)
 
 ### Canadian Business Information
-- [Canadian Business Resources](resources/canadian-business-resources.md)
-
----
-
+- [Canadian Business Resources](canadian-business-resources.md)
 ## 🎯 Project Goals
 
 - Make business planning easier to understand.
